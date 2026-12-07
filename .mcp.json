@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "datafor": {
+      "type": "http",
+      "url": "https://mcp.datafor.dev/mcp"
+    }
+  }
+}

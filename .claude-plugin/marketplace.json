@@ -1,0 +1,17 @@
+{
+  "name": "datafor",
+  "description": "datafor.dev skills for SEO, marketing, marketplace and competitor research, bundled with the hosted datafor.dev MCP server.",
+  "owner": {
+    "name": "datafor.dev",
+    "url": "https://datafor.dev"
+  },
+  "plugins": [
+    {
+      "name": "datafor",
+      "source": "./",
+      "description": "Five skills (SEO SERP research, competitor pages and content topics, marketplace seller research, Google Ads keyword plans, competitor product tracking) plus the hosted datafor.dev MCP server for live Google, web page, Amazon, Trendyol, Shopify and Inditex data.",
+      "category": "data",
+      "tags": ["seo", "serp", "keywords", "google-ads", "web-scraping", "amazon", "trendyol", "shopify", "competitor-research", "mcp"]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "datafor",
+  "displayName": "datafor.dev",
+  "description": "Skills for SEO, marketing, marketplace and competitor research, plus the hosted datafor.dev MCP server: live Google results and keyword data, any web page as Markdown, and Amazon, Trendyol, Shopify and Inditex products.",
+  "author": {
+    "name": "datafor.dev",
+    "url": "https://datafor.dev"
+  },
+  "homepage": "https://datafor.dev/docs/mcp",
+  "repository": "https://github.com/Datafor-dev/skills",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://datafor.dev/privacy",
+  "keywords": [
+    "seo",
+    "serp",
+    "keyword-research",
+    "google-ads",
+    "web-scraping",
+    "amazon",
+    "trendyol",
+    "shopify",
+    "inditex",
+    "competitor-research",
+    "mcp"
+  ]
+}
