@@ -1,11 +1,11 @@
 ---
 name: competitor-product-tracking
-description: Tracks competitors' product catalogs with datafor.dev. Takes snapshots of Shopify stores, Inditex brand catalogs and new arrivals (Bershka, Pull&Bear, Stradivarius, Massimo Dutti, Oysho, Lefties) and Trendyol stores, saves them to files, and compares runs to report new products, removed products, price changes, new discounts and stock-outs. Use when the user wants to monitor a competitor's products, see what a store or brand added, track prices or stock over time, list everything a Shopify store sells, or check new arrivals.
+description: Tracks competitors' product catalogs with datafor.dev. Takes snapshots of Shopify stores, Inditex brand catalogs and new arrivals (Bershka, Pull&Bear, Stradivarius, Massimo Dutti, Oysho, Lefties) Trendyol stores, Migros / Macrocenter / Tazedirekt / Mion / Petimo, and new-car price lists from 29 car brands' own sites, saves them to files, and compares runs to report new products, removed products, price changes, new discounts and stock-outs. Use when the user wants to monitor a competitor's products, see what a store or brand added, track prices or stock over time, list everything a Shopify store sells, check new arrivals, or track grocery or new-car prices.
 ---
 
 # Competitor product tracking
 
-Tools from the datafor.dev MCP server: `shopify_products`, `inditex_products`, `trendyol_store_products`, and the free `get_balance` and `get_run`.
+Tools from the datafor.dev MCP server: `shopify_products`, `inditex_products`, `trendyol_store_products`, `migros_products`, `car_prices`, and the free `get_balance` and `get_run`.
 
 ## Before you start
 
@@ -19,6 +19,8 @@ Tools from the datafor.dev MCP server: `shopify_products`, `inditex_products`, `
 | `shopify_products` | 1 for the store info + 1 per page of 250 products (`pages` 1–3 per run); `new_arrivals` adds 1 |
 | `inditex_products` | category list 1; products 1 for the category + 1 per page of 100 (`pages` 1–3 per run); `new_arrivals` up to 8 |
 | `trendyol_store_products` | 1 per listing page; `pages` 1–3 |
+| `migros_products` | category list 1; search or category products 1 per page of 30 (`pages` 1–3 per run) |
+| `car_prices` | 1 per request the run sends; most price lists 1–10, never more than 30 |
 
 - State the cost before a snapshot. Example: a Shopify store with 2,000 products is 8 pages, read in three runs (3 + 3 + 2 pages) = 11 credits.
 - Ask before running more than about 20 requests. `get_balance` is free.
@@ -31,6 +33,8 @@ Tools from the datafor.dev MCP server: `shopify_products`, `inditex_products`, `
 | Shopify store | `shopify_products` | `store` (domain or any store URL); optional `collection`; `new_arrivals: true` |
 | Inditex brand | `inditex_products` | `brand` (`bershka`, `pullandbear`, `stradivarius`, `massimodutti`, `oysho`, `lefties`) and `country` |
 | Trendyol store | `trendyol_store_products` | `store` (merchant id or a store URL with `mid=`) and `sort` |
+| Migros, Macrocenter, Tazedirekt, Mion, Petimo | `migros_products` | `brand`, then `query` and/or `category` (id or category URL), `sort` |
+| A car brand's new-car prices | `car_prices` | `brand` (e.g. `ford`, `toyota`, `volkswagen`), `country`, `api` (`price-list`, `model-list`, `campaigns`), optional `model` |
 
 For a store outside these platforms, the catalog of 2,500+ ready-made APIs at https://datafor.dev/catalogs may cover it; catalogs that are not live yet are on the roadmap.
 
@@ -39,6 +43,8 @@ For a store outside these platforms, the catalog of 2,500+ ready-made APIs at ht
 - **Shopify:** call `shopify_products` with `store` and `pages: 3`. While the result has `metadata.next_page`, call again with `page` set to it. For new items only, use `new_arrivals: true` (it finds a collection such as new-arrivals, new-in or new) or a `collection` handle. A `/collections/<handle>` URL in `store` reads that collection.
 - **Inditex:** call `inditex_products` without `category` to get the category list (1 credit) and pick categories with the user. Then call with `category` (id or URL) and `pages`, continuing with `page` = `metadata.next_page`. For new arrivals across sections (women, men, kids…), use `new_arrivals: true`. An unsupported `country` returns the brand's country list.
 - **Trendyol:** call `trendyol_store_products` with `store` and `pages` up to 3, with `sort: "MOST_RECENT"` to catch new listings or `"BEST_SELLER"` (the default) for top sellers. A run reads at most 3 listing pages.
+- **Migros family:** call `migros_products` with `brand` and no `query`/`category` for the category tree (1 credit), then with `category` and `pages`, continuing with `page` = `metadata.next_page`. `price` is the shelf price, `regular_price` is set only when discounted, `badges` carries campaign labels.
+- **Car prices:** call `car_prices` with `brand`, `country` and `api: "price-list"`. Some markets read one model per run and answer with the list of models to pass as `model`. `price` is what the brand shows today; `list_price` is set when a campaign lowers it (see `metadata.notes` for conditions such as financing).
 - If a result is cut off, read the rest with `get_run` (`correlation_id`, `offset`). Free.
 
 ## 3. Save it
