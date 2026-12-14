@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0 (2026-12-14)
+
+- `competitor-product-tracking`: stores on Akinon (`akinon_products`), Ticimax (`ticimax_products`), SAP Commerce (`hybris_products`) and Magento (`magento_products`), Mango in 82 countries (`mango_products`) and single-brand stores such as DeFacto and Beymen Club (`brand_store_products`).
+
 ## 0.3.0 (2026-12-14)
 
 - New skill `page-data-extraction`: any public page to JSON with only the fields the user asks for (`url_scraper` with `extract_fields`, `extract_schema` or `extract_prompt`), the page's own structured data first, checks on `json_unverified` and long pages, CSV output.
