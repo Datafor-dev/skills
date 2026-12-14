@@ -18,7 +18,7 @@
 
 datafor.dev is a web data API and MCP server for AI agents: 2,500+ ready-made scrapers, search results and keyword data behind one API key.
 
-This repository holds five skills, one per job. Each skill tells your agent which datafor.dev tool to call, with which parameters, what it costs, and how to lay out the answer. Install them as a Claude Code plugin and you get the skills and the hosted datafor.dev MCP server in one step.
+This repository holds six skills, one per job. Each skill tells your agent which datafor.dev tool to call, with which parameters, what it costs, and how to lay out the answer. Install them as a Claude Code plugin and you get the skills and the hosted datafor.dev MCP server in one step.
 
 ## What you can ask
 
@@ -28,6 +28,7 @@ This repository holds five skills, one per job. Each skill tells your agent whic
 | [`content-and-competitor-pages`](./skills/content-and-competitor-pages/SKILL.md) | Digital marketers | "Read these five competitor landing pages and compare their offers, claims and pricing." · "Which topics around *meal prep* have real search volume?" | `url_scraper`, `google_serp`, `google_keyword_suggestor`, `google_ads_keyword_planner` |
 | [`marketplace-seller-research`](./skills/marketplace-seller-research/SKILL.md) | Amazon and Trendyol sellers | "Who else sells this product on Trendyol, and who has the buybox?" · "What are this competitor store's best sellers?" · "Check *standing desk* on Amazon US, UK and Germany: price, rating, is Amazon the seller?" | `trendyol_product_detail`, `trendyol_search`, `trendyol_store_products`, `trendyol_reviews`, `amazon_search`, `amazon_product_detail` |
 | [`google-ads-keyword-plan`](./skills/google-ads-keyword-plan/SKILL.md) | Google Ads advertisers | "Build a keyword plan for my landing page: volume, competition, CPC range, ad groups and negatives." · "Who shows shopping ads for *wireless earbuds*?" | `google_ads_keyword_planner`, `google_serp`, `google_keyword_suggestor`, `url_scraper` |
+| [`page-data-extraction`](./skills/page-data-extraction/SKILL.md) | Analysts and developers who need data from any website | "Get every product on this category page with name, price and stock as a CSV." · "Pull the spec table from these 10 product pages." | `url_scraper` (`extract_fields`, `extract_schema`, `structured_data`) |
 | [`competitor-product-tracking`](./skills/competitor-product-tracking/SKILL.md) | Teams tracking competitors' products | "Snapshot everything this Shopify store sells." · "What did Massimo Dutti add as new arrivals in Spain?" · "Compare with last week's snapshot: new items, price cuts, stock-outs." | `shopify_products`, `inditex_products`, `trendyol_store_products`, `migros_products`, `car_prices` |
 
 Every skill states the credit cost before a batch, asks before more than about 20 requests, and uses batch inputs (`queries`, `urls`, `products`) where a tool has them.
@@ -48,7 +49,7 @@ claude plugin marketplace add Datafor-dev/skills
 claude plugin install datafor@datafor
 ```
 
-The plugin adds the five skills and the hosted datafor.dev MCP server (`https://mcp.datafor.dev/mcp`). Run `/mcp`, pick `plugin:datafor:datafor`, and sign in with your datafor.dev account. Skills load on their own when a request matches; you can also run one by name, such as `/datafor:seo-serp-research`.
+The plugin adds the six skills and the hosted datafor.dev MCP server (`https://mcp.datafor.dev/mcp`). Run `/mcp`, pick `plugin:datafor:datafor`, and sign in with your datafor.dev account. Skills load on their own when a request matches; you can also run one by name, such as `/datafor:seo-serp-research`.
 
 ### claude.ai and Cowork
 
@@ -103,7 +104,7 @@ Already connected the hosted URL in Claude Code and installing the plugin too? C
 
 ## Credits
 
-- Google tools (`google_serp`, `google_keyword_suggestor`, `google_ads_keyword_planner`) cost 5 credits per request, standard tools 1, residential-proxy requests 10. Each tool's description in your client states its exact price.
+- Google tools (`google_serp`, `google_keyword_suggestor`, `google_ads_keyword_planner`) cost 5 credits per request, standard tools 1, residential-proxy requests 10. JSON extraction with `url_scraper` adds 4 per 60,000 characters of page text. Each tool's description in your client states its exact price.
 - Only requests that return data are billed; failed requests are refunded automatically.
 - datafor.dev may ask you to approve credit use before a call runs. The skills never approve on your behalf.
 - `what_can_datafor_do`, `get_balance` and `get_run` are free.

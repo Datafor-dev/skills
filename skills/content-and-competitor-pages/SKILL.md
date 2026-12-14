@@ -16,7 +16,7 @@ Tools from the datafor.dev MCP server: `url_scraper`, `google_serp`, `google_key
 
 | Tool | Cost |
 |---|---|
-| `url_scraper` | 1 per page; +1 for a screenshot; 10 per request with `residential: true` |
+| `url_scraper` | 1 per page; +1 for a screenshot; 10 per request with `residential: true`; JSON extraction (`extract_schema`, `extract_fields`) +4 per 60,000 characters of page text |
 | `google_serp` | 5 per results page per query |
 | `google_keyword_suggestor` | 5 at `depth: 1`, up to 55 at `depth: 2` |
 | `google_ads_keyword_planner` | 5 per run |
@@ -45,7 +45,7 @@ Then three short lists:
 - **Unique angles** that only one competitor owns.
 - **Gaps** nobody covers, with 3–5 messaging ideas for the user.
 
-For pricing pages add:
+For pricing pages, read them straight into rows: call `url_scraper` with `urls` and an `extract_schema` holding a `plans` array (`plan`, `price`, `currency`, `billing_period`, `included`, `limits`), 5 credits per page for most pages. Check `json_unverified` before you quote a value. Then add:
 
 | Competitor | Plan | Price | Billing period | What is included | Limits |
 |---|---|---|---|---|---|

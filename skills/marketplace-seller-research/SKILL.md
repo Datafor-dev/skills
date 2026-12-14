@@ -52,7 +52,7 @@ Summarize: main categories and brands, the price band (lowest, median, highest),
 
 ## C. Amazon price, rating and who sells it
 
-1. Choose marketplaces with `country`: `us`, `gb`, `de`, `fr`, `it`, `es`, `ca`, `jp`, `in`, `ie`, `za`, `tr`, `br`, `au`, `mx`, `nl`, `be`, `pl`, `se`, `ae`, `sa`, `sg`, `eg`. The default is `tr`; the UK is `gb`.
+1. Choose marketplaces with `country`: `us`, `gb`, `de`, `fr`, `it`, `es`, `ca`, `jp`, `in`, `ie`, `za`, `br`, `au`, `mx`, `nl`, `be`, `pl`, `se`, `ae`, `sa`, `sg`, `eg`, `tr`. The default is `us` (amazon.com); the UK is `gb`.
 2. Call `amazon_search` with `query` (keyword or barcode) or `queries` (up to 10 terms) for one marketplace per call.
 3. `include_offers` defaults to `true`: it reads All Offers for the first 8 products (+1 credit each) and splits Amazon from third-party sellers. Set `include_offers: false` when price and rating are enough (1 credit per page).
 

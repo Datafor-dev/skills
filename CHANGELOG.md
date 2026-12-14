@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 (2026-12-14)
+
+- New skill `page-data-extraction`: any public page to JSON with only the fields the user asks for (`url_scraper` with `extract_fields`, `extract_schema` or `extract_prompt`), the page's own structured data first, checks on `json_unverified` and long pages, CSV output.
+- `content-and-competitor-pages`: pricing pages are read straight into a plan table with `extract_schema`.
+- `competitor-product-tracking`: stores without a dedicated tool are snapshotted with `url_scraper` and `extract_fields`.
+
 ## 0.2.0 (2026-12-11)
 
 - `marketplace-seller-research`: Trendyol reviews (`trendyol_reviews`), Amazon product details (`amazon_product_detail`) and Amazon search inside one category (`amazon_search` `category`).

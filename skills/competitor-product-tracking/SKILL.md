@@ -5,7 +5,7 @@ description: Tracks competitors' product catalogs with datafor.dev. Takes snapsh
 
 # Competitor product tracking
 
-Tools from the datafor.dev MCP server: `shopify_products`, `inditex_products`, `trendyol_store_products`, `migros_products`, `car_prices`, and the free `get_balance` and `get_run`.
+Tools from the datafor.dev MCP server: `shopify_products`, `inditex_products`, `trendyol_store_products`, `migros_products`, `car_prices`, `url_scraper` (for any other store), and the free `get_balance` and `get_run`.
 
 ## Before you start
 
@@ -21,6 +21,7 @@ Tools from the datafor.dev MCP server: `shopify_products`, `inditex_products`, `
 | `trendyol_store_products` | 1 per listing page; `pages` 1–3 |
 | `migros_products` | category list 1; search or category products 1 per page of 30 (`pages` 1–3 per run) |
 | `car_prices` | 1 per request the run sends; most price lists 1–10, never more than 30 |
+| `url_scraper` with `extract_fields` | 1 per page + 4 per 60,000 characters of page text (most category pages: 5) |
 
 - State the cost before a snapshot. Example: a Shopify store with 2,000 products is 8 pages, read in three runs (3 + 3 + 2 pages) = 11 credits.
 - Ask before running more than about 20 requests. `get_balance` is free.
@@ -36,7 +37,9 @@ Tools from the datafor.dev MCP server: `shopify_products`, `inditex_products`, `
 | Migros, Macrocenter, Tazedirekt, Mion, Petimo | `migros_products` | `brand`, then `query` and/or `category` (id or category URL), `sort` |
 | A car brand's new-car prices | `car_prices` | `brand` (e.g. `ford`, `toyota`, `volkswagen`), `country`, `api` (`price-list`, `model-list`, `campaigns`), optional `model` |
 
-For a store outside these platforms, the catalog of 2,500+ ready-made APIs at https://datafor.dev/catalogs may cover it; catalogs that are not live yet are on the roadmap.
+| Any other online store | `url_scraper` | `urls` (category or listing pages, up to 10) and `extract_fields` with the snapshot columns below |
+
+For a store outside these platforms, the catalog of 2,500+ ready-made APIs at https://datafor.dev/catalogs may cover it; until then, read its category pages with `url_scraper`.
 
 ## 2. Take a snapshot
 
@@ -45,6 +48,7 @@ For a store outside these platforms, the catalog of 2,500+ ready-made APIs at ht
 - **Trendyol:** call `trendyol_store_products` with `store` and `pages` up to 3, with `sort: "MOST_RECENT"` to catch new listings or `"BEST_SELLER"` (the default) for top sellers. A run reads at most 3 listing pages.
 - **Migros family:** call `migros_products` with `brand` and no `query`/`category` for the category tree (1 credit), then with `category` and `pages`, continuing with `page` = `metadata.next_page`. `price` is the shelf price, `regular_price` is set only when discounted, `badges` carries campaign labels.
 - **Car prices:** call `car_prices` with `brand`, `country` and `api: "price-list"`. Some markets read one model per run and answer with the list of models to pass as `model`. `price` is what the brand shows today; `list_price` is set when a campaign lowers it (see `metadata.notes` for conditions such as financing).
+- **Any other store:** call `url_scraper` with `urls` (its category pages) and `extract_fields: "product_id,title,color,size,price,sale_price,currency,in_stock,url"`. Rows come back in `json.items`; drop values listed in `json_unverified`. Read further pages by adding their URLs (ask for a `next_page_url` field to find them).
 - If a result is cut off, read the rest with `get_run` (`correlation_id`, `offset`). Free.
 
 ## 3. Save it
