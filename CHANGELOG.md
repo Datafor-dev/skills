@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1 (2026-12-15)
+
+- `competitor-product-tracking`: one product of a Shopify store by its URL (`shopify_products` with `product`, 2 credits).
+
 ## 0.4.0 (2026-12-14)
 
 - `competitor-product-tracking`: stores on Akinon (`akinon_products`), Ticimax (`ticimax_products`), SAP Commerce (`hybris_products`) and Magento (`magento_products`), Mango in 82 countries (`mango_products`) and single-brand stores such as DeFacto and Beymen Club (`brand_store_products`).

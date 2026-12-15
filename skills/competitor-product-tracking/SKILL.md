@@ -16,7 +16,7 @@ Tools from the datafor.dev MCP server: `shopify_products`, `inditex_products`, `
 
 | Tool | Cost |
 |---|---|
-| `shopify_products` | 1 for the store info + 1 per page of 250 products (`pages` 1–3 per run); `new_arrivals` adds 1 |
+| `shopify_products` | 1 for the store info + 1 per page of 250 products (`pages` 1–3 per run); `new_arrivals` adds 1; one product (`product`) is 2 |
 | `inditex_products` | category list 1; products 1 for the category + 1 per page of 100 (`pages` 1–3 per run); `new_arrivals` up to 8 |
 | `trendyol_store_products` | 1 per listing page; `pages` 1–3 |
 | `akinon_products` | menu 1; products 1 per page of 100 (`pages` 1–3); one product with stock per size 1 |
@@ -36,7 +36,7 @@ Tools from the datafor.dev MCP server: `shopify_products`, `inditex_products`, `
 
 | Competitor | Tool | Key inputs |
 |---|---|---|
-| Shopify store | `shopify_products` | `store` (domain or any store URL); optional `collection`; `new_arrivals: true` |
+| Shopify store | `shopify_products` | `store` (domain or any store URL); optional `collection`; `new_arrivals: true`; `product` (URL or handle) for a single product |
 | Inditex brand | `inditex_products` | `brand` (`bershka`, `pullandbear`, `stradivarius`, `massimodutti`, `oysho`, `lefties`) and `country` |
 | Trendyol store | `trendyol_store_products` | `store` (merchant id or a store URL with `mid=`) and `sort` |
 | Akinon store (Koton, Lacoste, Gap Türkiye, Sportive, City Hyper…) | `akinon_products` | `store` (key or domain), then `query`, `category` (menu URL or id) or `new_arrivals: true` |
