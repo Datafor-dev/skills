@@ -7,16 +7,16 @@
   </a>
 </p>
 
-<h3 align="center">Stop writing scrapers. 2,500+ are ready for your agent.</h3>
+<h3 align="center">Clean web data back.</h3>
 
 <p align="center">
-  Agent Skills that turn live web data into finished SEO, marketing, marketplace and competitor research,<br>
+  Agent Skills that turn clean web data into finished SEO, marketing, marketplace and competitor research,<br>
   for Claude Code, Claude, Cursor, Codex and any agent that reads <code>SKILL.md</code>.
 </p>
 
 ---
 
-datafor.dev is a web data API and MCP server for AI agents: 2,500+ ready-made scrapers, search results and keyword data behind one API key.
+datafor.dev gives AI agents clean data back from the web: fixed JSON fields from tested code, with no page noise and no model guessing.
 
 This repository holds six skills, one per job. Each skill tells your agent which datafor.dev tool to call, with which parameters, what it costs, and how to lay out the answer. Install them as a Claude Code plugin and you get the skills and the hosted datafor.dev MCP server in one step.
 
@@ -112,7 +112,7 @@ Already connected the hosted URL in Claude Code and installing the plugin too? C
 
 ## Beyond these skills
 
-- **2,500+ APIs.** The MCP tools cover the most-used scrapers; the full catalog lists 2,500+ APIs. Live ones run today through the REST API, and the rest are on the roadmap. Browse them at [datafor.dev/catalogs](https://datafor.dev/catalogs) or in [Datafor-dev/catalogs](https://github.com/Datafor-dev/catalogs).
+- **Thousands of APIs.** The MCP tools cover the most-used scrapers; the full catalog has many more. Live ones run today through the REST API, and the rest are on the roadmap. Browse them at [datafor.dev/catalogs](https://datafor.dev/catalogs) or in [Datafor-dev/catalogs](https://github.com/Datafor-dev/catalogs).
 - **Logo API.** Any company's logo from its domain or name, ready for an `<img>` tag: [datafor.dev/products/logo-api](https://datafor.dev/products/logo-api).
 
 ## Repository layout

@@ -9,8 +9,8 @@ Tools from the datafor.dev MCP server: `google_ads_keyword_planner`, `google_ser
 
 ## Before you start
 
-- Your client may prefix Datafor tool names (for example `mcp__datafor__google_ads_keyword_planner`). Use the Datafor tool whose name ends in the names above.
-- No Datafor tools available? Do not estimate volumes or CPCs from memory. Ask the user to connect datafor.dev: the hosted server `https://mcp.datafor.dev/mcp` with OAuth sign-in (setup for each client at https://datafor.dev/docs/mcp), or the local package `npx -y datafor-mcp` with `DATAFOR_API_KEY` from https://app.datafor.dev/api-keys. If the tools exist but ask for sign-in, in Claude Code the user runs `/mcp` and picks the Datafor server.
+- Your client may prefix datafor.dev tool names (for example `mcp__datafor__google_ads_keyword_planner`). Use the datafor.dev tool whose name ends in the names above.
+- No datafor.dev tools available? Do not estimate volumes or CPCs from memory. Ask the user to connect datafor.dev: the hosted server `https://mcp.datafor.dev/mcp` with OAuth sign-in (setup for each client at https://datafor.dev/docs/mcp), or the local package `npx -y datafor-mcp` with `DATAFOR_API_KEY` from https://app.datafor.dev/api-keys. If the tools exist but ask for sign-in, in Claude Code the user runs `/mcp` and picks the datafor.dev server.
 - Agree on the product or service, the landing page, country, language, and network: Google Search only (`GOOGLE_SEARCH`, the default) or with search partners (`GOOGLE_SEARCH_AND_PARTNERS`).
 
 Keyword Planner takes numeric IDs, not ISO codes. The defaults are Turkey and Turkish, so always set both.

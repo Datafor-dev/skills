@@ -1,7 +1,7 @@
 {
   "name": "datafor",
   "displayName": "datafor.dev",
-  "description": "Skills for SEO, marketing, marketplace and competitor research, plus the hosted datafor.dev MCP server: live Google results and keyword data, any web page as Markdown or as JSON with the fields you name, and Amazon, Trendyol, Shopify and Inditex products.",
+  "description": "datafor.dev gives AI agents clean data back from the web. Six skills for SEO, marketing, marketplace and competitor research, plus the hosted datafor.dev MCP server.",
   "author": {
     "name": "datafor.dev",
     "url": "https://datafor.dev"

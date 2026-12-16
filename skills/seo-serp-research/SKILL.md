@@ -9,8 +9,8 @@ Live Google data from the datafor.dev MCP server. Tools: `google_serp`, `google_
 
 ## Before you start
 
-- Your client may prefix Datafor tool names (for example `mcp__datafor__google_serp`). Use the Datafor tool whose name ends in the names above.
-- No Datafor tools available? Do not guess rankings. Ask the user to connect datafor.dev: the hosted server `https://mcp.datafor.dev/mcp` with OAuth sign-in (setup for each client at https://datafor.dev/docs/mcp), or the local package `npx -y datafor-mcp` with `DATAFOR_API_KEY` from https://app.datafor.dev/api-keys. If the tools exist but ask for sign-in, in Claude Code the user runs `/mcp` and picks the Datafor server.
+- Your client may prefix datafor.dev tool names (for example `mcp__datafor__google_serp`). Use the datafor.dev tool whose name ends in the names above.
+- No datafor.dev tools available? Do not guess rankings. Ask the user to connect datafor.dev: the hosted server `https://mcp.datafor.dev/mcp` with OAuth sign-in (setup for each client at https://datafor.dev/docs/mcp), or the local package `npx -y datafor-mcp` with `DATAFOR_API_KEY` from https://app.datafor.dev/api-keys. If the tools exist but ask for sign-in, in Claude Code the user runs `/mcp` and picks the datafor.dev server.
 - Confirm the market. `country` and `language` are ISO-2 codes (`us`, `gb`, `de`; `en`, `de`). Always set both: `google_serp` defaults to `kw`/`en` and `google_keyword_suggestor` to `tr`/`tr`.
 
 ## Credits

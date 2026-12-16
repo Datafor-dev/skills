@@ -9,8 +9,8 @@ Tools from the datafor.dev MCP server: `url_scraper`, and the free `get_balance`
 
 ## Before you start
 
-- Your client may prefix Datafor tool names (for example `mcp__datafor__url_scraper`). Use the Datafor tool whose name ends in the names above.
-- No Datafor tools available? Do not guess the data. Ask the user to connect datafor.dev: the hosted server `https://mcp.datafor.dev/mcp` with OAuth sign-in (setup for each client at https://datafor.dev/docs/mcp), or the local package `npx -y datafor-mcp` with `DATAFOR_API_KEY` from https://app.datafor.dev/api-keys. If the tools exist but ask for sign-in, in Claude Code the user runs `/mcp` and picks the Datafor server.
+- Your client may prefix datafor.dev tool names (for example `mcp__datafor__url_scraper`). Use the datafor.dev tool whose name ends in the names above.
+- No datafor.dev tools available? Do not guess the data. Ask the user to connect datafor.dev: the hosted server `https://mcp.datafor.dev/mcp` with OAuth sign-in (setup for each client at https://datafor.dev/docs/mcp), or the local package `npx -y datafor-mcp` with `DATAFOR_API_KEY` from https://app.datafor.dev/api-keys. If the tools exist but ask for sign-in, in Claude Code the user runs `/mcp` and picks the datafor.dev server.
 - Shops with their own datafor.dev tool (Amazon, Trendyol, Shopify, Inditex brands, Migros) give richer, exact data there. Use this skill for every other site.
 
 ## Credits

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.2 (unreleased)
+
+- New wording in the README and the plugin description: clean web data back. The product name is written datafor.dev in every skill. Tools, parameters and credit costs are unchanged.
+
 ## 0.4.1 (2026-12-15)
 
 - `competitor-product-tracking`: one product of a Shopify store by its URL (`shopify_products` with `product`, 2 credits).
