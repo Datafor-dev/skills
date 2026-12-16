@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.2 (unreleased)
+## 0.4.2 (2026-12-16)
 
 - New wording in the README and the plugin description: clean web data back. The product name is written datafor.dev in every skill. Tools, parameters and credit costs are unchanged.
 
